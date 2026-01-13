@@ -1,11 +1,11 @@
-package org.yamendez.unit_converter.converters;
+package org.yamendez.unit_converter.units.length;
 
 public class Millimeter {
-    public static float toCentimeter(float milli) {
+    public static double toCentimeter(float milli) {
         return milli / 10;
     }
 
-    public static float toMeter(float milli) {
+    public static double toMeter(float milli) {
         return milli / 1000;
     }
 
@@ -13,15 +13,15 @@ public class Millimeter {
         return milli / 1e+6;
     }
 
-    public static float toInch(float milli) {
+    public static double toInch(float milli) {
         return milli / 25.4f;
     }
 
-    public static float toFoot(float milli) {
+    public static double toFoot(float milli) {
         return milli / 304.8f;
     }
 
-    public static float toYard(float milli) {
+    public static double toYard(float milli) {
         return milli / 914.4f;
     }
 

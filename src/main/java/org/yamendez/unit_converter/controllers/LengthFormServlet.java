@@ -5,9 +5,11 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.yamendez.unit_converter.converters.Millimeter;
+import org.yamendez.unit_converter.converters.LengthConverter;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.List;
 
@@ -27,46 +29,30 @@ public class LengthFormServlet extends HttpServlet {
         String fromLength = req.getParameter("fromLength");
         String toLength = req.getParameter("toLength");
         float fromValue = Float.parseFloat(req.getParameter("fromUnit"));
-        float toValue=0f;
-        double value = 0d;
+        double toValue=0d;
         switch (fromLength) {
             case "millimeter" -> {
-                if(toLength.equals("centimeter")) {
-                    toValue = Millimeter.toCentimeter(fromValue);
-                }
-                if(toLength.equals("meter")) {
-                    toValue = Millimeter.toMeter(fromValue);
-                }
-                if(toLength.equals("kilometer")) {
-                    value = Millimeter.toKilometer(fromValue);
-                }
-                if(toLength.equals("inch")) {
-                    toValue = Millimeter.toInch(fromValue);
-                }
-                if(toLength.equals("foot")) {
-                    toValue = Millimeter.toFoot(fromValue);
-                }
-                if(toLength.equals("yard")) {
-                    toValue = Millimeter.toYard(fromValue);
-                }
-                if(toLength.equals("mile")) {
-                    value = Millimeter.toMile(fromValue);
-                }
+                toValue = LengthConverter.fromMillimeter(toLength, toValue, fromValue);
+
             }
             case "centimeter" -> {
-
+                toValue = LengthConverter.fromCentimeter(toLength, toValue, fromValue);
             }
         }
         req.setAttribute("fromValue", fromValue);
-        if(fromLength.equals("millimeter") && (toLength.equals("kilometer") || toLength.equals("mile"))) {
-            req.setAttribute("result", value);
-        }else {
-            req.setAttribute("result", toValue);
-        }
+        BigDecimal bd;
+        bd = new BigDecimal(toValue);
+        bd = bd.setScale(8, RoundingMode.HALF_UP);
+
+        req.setAttribute("result", bd.doubleValue());
         req.setAttribute("selectedLength1", fromLength);
         req.setAttribute("selectedLength2", toLength);
-
         req.setAttribute("unitList", lengthUnits);
+
         getServletContext().getRequestDispatcher("/index.jsp").forward(req, resp);
     }
+
+
+
+
 }
