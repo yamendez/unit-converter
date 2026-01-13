@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Unit converter</title>
+</head>
+<body>
+<nav>
+    <a href="index.jsp">Length</a> |
+    <a href="weight.html">Weight</a> |
+    <a href="temperature.html">Temperature</a> |
+</nav>
+<h1>Unit converter</h1>
+<form action="" method="post">
+    <div>
+        <label for="fromWeight">From</label>
+        <select name="fromWeight" id="fromWeight">
+            <option value="mg">milligram</option>
+            <option value="g">gram</option>
+            <option value="kg">kilogram</option>
+            <option value="oz">ounce</option>
+            <option value="lb">pound</option>
+        </select>
+        <input type="text" id="fromUnit">
+    </div>
+    <div>
+        <label for="toWeight">To</label>
+        <select name="toWeight" id="toWeight">
+            <option value="mg">milligram</option>
+            <option value="g">gram</option>
+            <option value="kg">kilogram</option>
+            <option value="oz">ounce</option>
+            <option value="lb">pound</option>
+        </select>
+        <input type="text" id="toUnit">
+    </div>
+    <input type="submit" value="Calculate">
+</form>
+</body>
+</html>
