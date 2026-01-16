@@ -31,11 +31,27 @@ public class LengthFormServlet extends HttpServlet {
         String toLength = req.getParameter("toLength");
         float fromValue = Float.parseFloat(req.getParameter("fromUnit"));
         double toValue= 0;
+        final ILength l = getiLength(fromLength);
+        toValue = LengthConverter.convert(toLength, toValue, fromValue, l);
+
+        req.setAttribute("fromValue", fromValue);
+        BigDecimal bd;
+        bd = new BigDecimal(toValue);
+        bd = bd.setScale(8, RoundingMode.HALF_UP);
+
+        req.setAttribute("result", bd.doubleValue());
+        req.setAttribute("selectedLength1", fromLength);
+        req.setAttribute("selectedLength2", toLength);
+        req.setAttribute("unitList", lengthUnits);
+
+        getServletContext().getRequestDispatcher("/index.jsp").forward(req, resp);
+    }
+
+    private static ILength getiLength(String fromLength) {
         ILength l = null;
         switch (fromLength) {
             case "millimeter" -> {
                 l = new Millimeter();
-
             }
             case "centimeter" -> {
                 l = new Centimeter();
@@ -52,23 +68,15 @@ public class LengthFormServlet extends HttpServlet {
             case "foot" -> {
                 l = new Foot();
             }
+            case "yard" -> {
+                l = new Yard();
+            }
+            case "mile" -> {
+                l = new Mile();
+            }
         }
-        toValue = LengthConverter.convert(toLength, toValue, fromValue, l);
-
-        req.setAttribute("fromValue", fromValue);
-        BigDecimal bd;
-        bd = new BigDecimal(toValue);
-        bd = bd.setScale(8, RoundingMode.HALF_UP);
-
-        req.setAttribute("result", bd.doubleValue());
-        req.setAttribute("selectedLength1", fromLength);
-        req.setAttribute("selectedLength2", toLength);
-        req.setAttribute("unitList", lengthUnits);
-
-        getServletContext().getRequestDispatcher("/index.jsp").forward(req, resp);
+        return l;
     }
-
-
 
 
 }

@@ -86,6 +86,12 @@ public class LengthConverter {
         if(l instanceof Foot) {
             length = new Foot();
         }
+        if(l instanceof Yard) {
+            length = new Yard();
+        }
+        if(l instanceof Mile) {
+            length = new Mile();
+        }
         return length;
     }
 
