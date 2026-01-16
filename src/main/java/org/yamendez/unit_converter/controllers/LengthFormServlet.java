@@ -41,6 +41,9 @@ public class LengthFormServlet extends HttpServlet {
             case "meter" -> {
                 toValue = LengthConverter.fromMeter(toLength, toValue, fromValue);
             }
+            case "kilometer" -> {
+                toValue = LengthConverter.fromKilometer(toLength, toValue, fromValue);
+            }
         }
         req.setAttribute("fromValue", fromValue);
         BigDecimal bd;

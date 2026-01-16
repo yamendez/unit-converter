@@ -1,6 +1,7 @@
 package org.yamendez.unit_converter.converters;
 
 import org.yamendez.unit_converter.units.length.Centimeter;
+import org.yamendez.unit_converter.units.length.Kilometer;
 import org.yamendez.unit_converter.units.length.Meter;
 import org.yamendez.unit_converter.units.length.Millimeter;
 
@@ -81,6 +82,33 @@ public class LengthConverter {
             }
             case "mile" -> {
                 toValue = Meter.toMile(fromValue);
+            }
+        }
+        return  toValue;
+    }
+
+    public static double fromKilometer(String toLength, double toValue, float fromValue) {
+        switch (toLength) {
+            case "millimeter" -> {
+                toValue = Kilometer.toMillimeter(fromValue);
+            }
+            case "centimeter" -> {
+                toValue = Kilometer.toCentimeter(fromValue);
+            }
+            case "meter" -> {
+                toValue = Kilometer.toMeter(fromValue);
+            }
+            case "inch" -> {
+                toValue = Kilometer.toInch(fromValue);
+            }
+            case "foot" -> {
+                toValue = Kilometer.toFoot(fromValue);
+            }
+            case "yard" -> {
+                toValue = Kilometer.toYard(fromValue);
+            }
+            case "mile" -> {
+                toValue = Kilometer.toMile(fromValue);
             }
         }
         return  toValue;
