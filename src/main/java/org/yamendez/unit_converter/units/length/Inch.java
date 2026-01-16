@@ -1,31 +1,35 @@
 package org.yamendez.unit_converter.units.length;
 
-public class Inch {
-    public static double toMillimeter(float inch) {
+public class Inch implements ILength {
+    public double toMillimeter(float inch) {
         return inch * 25.4;
     }
 
-    public static double toCentimeter(float inch) {
+    public double toCentimeter(float inch) {
         return inch * 2.54;
     }
 
-    public static double toMeter(float inch) {
+    public double toMeter(float inch) {
         return inch / 39.37;
     }
 
-    public static double toKilometer(float inch) {
+    public double toKilometer(float inch) {
         return inch / 39370;
     }
 
-    public static double toFoot(float inch) {
+    public double toInch(float inch) {
+        return inch;
+    }
+
+    public double toFoot(float inch) {
         return inch / 12;
     }
 
-    public static double toYard(float inch) {
+    public double toYard(float inch) {
         return inch / 36;
     }
 
-    public static double toMile(float inch) {
+    public double toMile(float inch) {
         return inch / 63360;
     }
 }

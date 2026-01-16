@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.yamendez.unit_converter.converters.LengthConverter;
+import org.yamendez.unit_converter.units.length.*;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -29,25 +30,31 @@ public class LengthFormServlet extends HttpServlet {
         String fromLength = req.getParameter("fromLength");
         String toLength = req.getParameter("toLength");
         float fromValue = Float.parseFloat(req.getParameter("fromUnit"));
-        double toValue= fromValue;
+        double toValue= 0;
+        ILength l = null;
         switch (fromLength) {
             case "millimeter" -> {
-                toValue = LengthConverter.fromMillimeter(toLength, toValue, fromValue);
+                l = new Millimeter();
 
             }
             case "centimeter" -> {
-                toValue = LengthConverter.fromCentimeter(toLength, toValue, fromValue);
+                l = new Centimeter();
             }
             case "meter" -> {
-                toValue = LengthConverter.fromMeter(toLength, toValue, fromValue);
+                l = new Meter();
             }
             case "kilometer" -> {
-                toValue = LengthConverter.fromKilometer(toLength, toValue, fromValue);
+                l = new Kilometer();
             }
             case "inch" -> {
-                toValue = LengthConverter.fromInch(toLength, toValue, fromValue);
+                l = new Inch();
+            }
+            case "foot" -> {
+                l = new Foot();
             }
         }
+        toValue = LengthConverter.convert(toLength, toValue, fromValue, l);
+
         req.setAttribute("fromValue", fromValue);
         BigDecimal bd;
         bd = new BigDecimal(toValue);
