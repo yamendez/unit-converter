@@ -29,7 +29,7 @@ public class LengthFormServlet extends HttpServlet {
         String fromLength = req.getParameter("fromLength");
         String toLength = req.getParameter("toLength");
         float fromValue = Float.parseFloat(req.getParameter("fromUnit"));
-        double toValue=0d;
+        double toValue= fromValue;
         switch (fromLength) {
             case "millimeter" -> {
                 toValue = LengthConverter.fromMillimeter(toLength, toValue, fromValue);
@@ -37,6 +37,9 @@ public class LengthFormServlet extends HttpServlet {
             }
             case "centimeter" -> {
                 toValue = LengthConverter.fromCentimeter(toLength, toValue, fromValue);
+            }
+            case "meter" -> {
+                toValue = LengthConverter.fromMeter(toLength, toValue, fromValue);
             }
         }
         req.setAttribute("fromValue", fromValue);
