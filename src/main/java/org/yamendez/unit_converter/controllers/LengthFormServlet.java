@@ -40,8 +40,8 @@ public class LengthFormServlet extends HttpServlet {
         bd = bd.setScale(8, RoundingMode.HALF_UP);
 
         req.setAttribute("result", bd.doubleValue());
-        req.setAttribute("selectedLength1", fromLength);
-        req.setAttribute("selectedLength2", toLength);
+        req.setAttribute("selectedFromLength", fromLength);
+        req.setAttribute("selectedToLength", toLength);
         req.setAttribute("unitList", lengthUnits);
 
         getServletContext().getRequestDispatcher("/index.jsp").forward(req, resp);

@@ -1,4 +1,4 @@
-package org.yamendez.unit_converter;
+package org.yamendez.unit_converter.controllers;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
