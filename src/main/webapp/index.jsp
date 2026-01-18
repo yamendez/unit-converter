@@ -14,9 +14,9 @@ List<String> unitList = (List<String>) request.getAttribute("unitList");
 </head>
 <body>
 <nav>
-    <a href="index.jsp">Length</a> |
-    <a href="weight.html">Weight</a> |
-    <a href="temperature.html">Temperature</a> |
+    <a href="<%=request.getContextPath()%>/length">Length</a> |
+    <a href="<%=request.getContextPath()%>/weight.html">Weight</a> |
+    <a href="<%=request.getContextPath()%>/temperature.html">Temperature</a> |
 </nav>
 <h1>Unit converter</h1>
 <form action="<%=request.getContextPath()%>/length" method="post">
@@ -26,7 +26,6 @@ List<String> unitList = (List<String>) request.getAttribute("unitList");
             <% for(String u: unitList) { %>
                 <option value="<%=u%>" <%=u.equals(fromLength)? "selected": ""%> ><%=u%></option>
             <% } %>
-
         </select>
         <input type="text" id="fromUnit" name="fromUnit" value="<%=fromValue != null? fromValue: 0%>">
     </div>

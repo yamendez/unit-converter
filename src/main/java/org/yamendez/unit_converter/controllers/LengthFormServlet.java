@@ -77,6 +77,4 @@ public class LengthFormServlet extends HttpServlet {
         }
         return l;
     }
-
-
 }
