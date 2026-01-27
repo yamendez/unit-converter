@@ -28,7 +28,7 @@ public class Mile implements ILength {
 
     @Override
     public double toFoot(float value) {
-        return 5280;
+        return value * 5280;
     }
 
     @Override

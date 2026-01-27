@@ -11,7 +11,7 @@
             <option value="${u}" ${u.equals(selectedWeightFrom)? "selected": ""} > ${u} </option>
           </c:forEach>
         </select>
-        <input type="text" id="fromUnit" name="fromUnit" value="${fromValue != null? fromValue: 0.0}" >
+        <input type="text" id="fromUnit" name="fromUnit" placeholder="0.0" value="${fromValue != null? fromValue: ""}" >
     </div>
     <div>
         <label for="toWeight">To</label>
@@ -20,7 +20,7 @@
             <option value="${u}" ${u.equals(selectedWeightTo)? "selected": ""} > ${u} </option>
           </c:forEach>
         </select>
-        <input type="text" id="toUnit" name="toUnit" value="${(result == null || result.equals("null"))? 0.0: result}" >
+        <input type="text" id="toUnit" name="toUnit" placeholder="0.0" value="${(result == null || result.equals("null"))? "": result}" >
     </div>
     <input type="submit" value="Calculate">
 </form>
