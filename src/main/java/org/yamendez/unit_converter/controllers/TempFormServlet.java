@@ -5,11 +5,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.yamendez.unit_converter.converters.TempConverter;
-import org.yamendez.unit_converter.units.temperature.Celsius;
-import org.yamendez.unit_converter.units.temperature.Fahrenheit;
-import org.yamendez.unit_converter.units.temperature.ITemp;
-import org.yamendez.unit_converter.units.temperature.Kelvin;
+import org.yamendez.unit_converter.services.ConvertService;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -32,9 +28,8 @@ public class TempFormServlet extends HttpServlet {
         String toTemp = req.getParameter("toTemp");
         float fromValue = Float.parseFloat(req.getParameter("fromUnit"));
 
-        double toValue = 0;
-        final ITemp t = getiTemp(fromTemp);
-        toValue = TempConverter.convert(toTemp, toValue, fromValue, t);
+        ConvertService service = new ConvertService();
+        double toValue = service.convertTemperature(fromTemp, toTemp, fromValue);
 
         req.setAttribute("fromValue", fromValue);
         BigDecimal bd;
@@ -46,21 +41,5 @@ public class TempFormServlet extends HttpServlet {
         req.setAttribute("selectedToTemp", toTemp);
         req.setAttribute("unitList", tempUnits);
         getServletContext().getRequestDispatcher("/temperature.jsp").forward(req, resp);
-    }
-
-    private static ITemp getiTemp(String fromTemp) {
-        ITemp t = null;
-        switch (fromTemp) {
-            case "celsius" -> {
-                t = new Celsius();
-            }
-            case "fahrenheit" -> {
-                t = new Fahrenheit();
-            }
-            case "kelvin" -> {
-                t = new Kelvin();
-            }
-        }
-        return t;
     }
 }
